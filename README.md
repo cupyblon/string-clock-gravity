@@ -2,6 +2,8 @@
 
 Use a string, a small weight, and a stopwatch to measure how strongly Earth pulls on things. You don't have to take anyone's word for it.
 
+**[Open the calculator](https://cupyblon.github.io/string-clock-gravity/)**: time your swings, see every step, or work out the math yourself and check your answers. It works on a phone.
+
 | | |
 |---|---|
 | **Ages** | About 9 to adult. Younger learners guess, count, and time. Older learners do the square roots. |
@@ -14,7 +16,7 @@ Use a string, a small weight, and a stopwatch to measure how strongly Earth pull
 - `README.md`: this lesson plan
 - [`worksheet.md`](worksheet.md): blank tables to fill in
 - [`answer-key.md`](answer-key.md): expected results (no peeking before you measure)
-- [`index.html`](index.html): a calculator with a stopwatch. Download it and open it in a browser. It can show every step, or let you work out the math first and check your answers.
+- [`index.html`](index.html): the code for the [calculator page](https://cupyblon.github.io/string-clock-gravity/)
 
 ## What you will learn
 
