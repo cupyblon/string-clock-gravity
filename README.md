@@ -14,6 +14,7 @@ Use a string, a small weight, and a stopwatch to measure how strongly Earth pull
 - `README.md`: this lesson plan
 - [`worksheet.md`](worksheet.md): blank tables to fill in
 - [`answer-key.md`](answer-key.md): expected results (no peeking before you measure)
+- [`index.html`](index.html): a calculator with a stopwatch. Download it and open it in a browser. It can show every step, or let you work out the math first and check your answers.
 
 ## What you will learn
 
@@ -77,6 +78,21 @@ Rearranged to find gravity:
 
 The 39.5 is 4 × π², rounded. T² means T times itself.
 
+### If you pull it back a long way
+
+The formula above assumes a small swing. To see how far off it gets, measure the **pull**: the sideways distance from where the weight hangs at rest to where you let go. Use the same unit for the pull and the length.
+
+| What | Formula | Example: 1 m string, 20 in (0.508 m) pull |
+|---|---|---|
+| Starting angle | θ = sin⁻¹(pull ÷ L) | sin⁻¹(0.508 ÷ 1) = 30.5° |
+| Starting height | h = L × (1 − cos θ) | 1 × (1 − 0.861) = 0.139 m (5.5 in) |
+| Top speed at the bottom | v = √(2 × 9.8 × h) | √(2 × 9.8 × 0.139) = 1.65 m/s |
+| Wide-swing stretch | 1 + θ²/16 + 11θ⁴/3072, with θ in radians (degrees ÷ 57.3) | 1.018 |
+
+Multiply the formula's time by the stretch to predict a wide swing. Multiply your measured gravity by the stretch **squared** to correct it.
+
+The calculator does this for you. Younger learners can skip the math and just compare the times.
+
 ## The lesson
 
 ### 1. Guess (5 minutes)
@@ -95,7 +111,7 @@ Everyone writes down answers before touching anything:
 
 ### 3. Measure (15 minutes)
 
-1. Pull the weight back about 10 cm (4 inches) and let go. Don't push.
+1. Pull the weight back about 10 cm (4 inches) sideways and let go. Don't push. Write down how far you pulled it.
 2. As it passes the lowest point, start the timer and say "**zero**."
 3. Count each time it passes that point **going the same direction**.
 4. Stop the timer at 10.
@@ -139,7 +155,8 @@ Go back to the 1-meter string.
 
 - **Heavier weight:** keep 1 meter to its center, or you've changed two things.
 - **Wider small swing:** compare 5 cm with 15 cm.
-- **Very wide swing:** pull it back about 60° with the string tight. Clear the area first. The swings shrink quickly, so time only the first few.
+- **Very wide swing:** with the string tight, pull it back 20 inches (about 30°), then 34 inches (about 60°). Clear the area first. The swings shrink as they go, so time only 3 to 5.
+- **Compare:** calculate gravity with the simple formula, then with the wide-swing correction. Gravity didn't change, so which answer makes more sense?
 
 ## What this shows, and what it doesn't
 
@@ -158,7 +175,7 @@ Go back to the 1-meter string.
 
 That idea comes from the statistician George Box. A model is a simplified picture of the world, so the useful questions are *how wrong is it?* and *where does it break?*
 
-You can find a breaking point yourself. This formula assumes small swings. At 60°, the real swing takes about 7% longer than the formula says. It also ignores air, the weight of the string, and friction at the pivot.
+You can find a breaking point yourself. This formula assumes small swings. At 60°, the real swing takes about 7% longer than the formula says. The wide-swing correction is a better model, but it isn't perfect either: it uses your starting pull, and real swings shrink as they go, so it corrects a little too much. Both formulas ignore air, the weight of the string, and friction at the pivot.
 
 ## If your result looks wrong
 

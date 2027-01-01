@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pendulum gravity calculator</title>
+<meta name="claude:search" content="A calculator for a home science lesson that measures gravity with a string, a weight and a stopwatch. Enter the string length and swing times to get gravity with every step shown, work the formula out yourself and check your answers, correct for wide swings, predict swing times, and keep a table of results. Bright yellow page with a swinging red pendulum. Also called a pendulum period calculator or g calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1b3a);--ink:light-dark(#1b1b3a,#fff6d6);--card:light-dark(#fff,#292952);--red:light-dark(#d4002a,#ff6b7f);--line:light-dark(#1b1b3a,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+section{background:var(--card);border-radius:20px;padding:20px;margin-top:20px}
+label{display:block;font-weight:600;font-size:14px}
+input,select,button{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--line);width:100%;padding:6px 10px;background:var(--card);color:var(--ink)}
+button{width:auto;font-weight:600;cursor:pointer;padding:6px 16px}
+button.go{background:var(--ink);color:var(--card)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.big{font-size:clamp(34px,8vw,52px);font-weight:800;line-height:1.1;color:var(--red);margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+ol{margin:12px 0;padding-left:22px}
+small{font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){#count{display:none}}
+.pull{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.f{font-weight:600;font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}
+.ask{margin-bottom:12px}.ask b{font-size:14px;display:block;min-height:22px}.ask b.ok::before{content:"\2713  "}.ask b.no{color:var(--red)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+header svg{width:100%;max-height:340px;display:block}
+@media(max-width:560px){header{grid-template-columns:1fr}header svg{max-height:270px}}
+</style>
+<header>
+<div>
+<h1>Measure gravity with a string and a clock</h1>
+<p>Type in your string length and swing times. See every step, or work it out yourself and check your answers.</p>
+<p><b>One swing is over and back.</b> Say "zero" when you start the timer.</p>
+</div>
+<svg viewBox="0 0 300 330" role="img" aria-label="A pendulum swinging at the speed the formula predicts for your string length">
+<rect x="70" y="8" width="160" height="14" rx="4" fill="var(--line)"/>
+<line x1="150" y1="22" x2="150" y2="320" stroke="var(--line)" stroke-dasharray="3 7" opacity=".5"/>
+<g id="arm"><line id="str" x1="150" y1="22" x2="150" y2="220" stroke="var(--line)" stroke-width="3"/><circle id="bob" cx="150" cy="220" r="24" fill="var(--red)"/></g>
+<text id="count" x="292" y="60" text-anchor="end" font-size="30" font-weight="800" fill="var(--ink)">0</text>
+</svg>
+</header>
+
+<section>
+<label for="mode">How do you want to do the math?</label>
+<select id="mode"><option value="show">Show me every step</option><option value="work">Let me work it out first</option></select>
+</section>
+
+<section>
+<h2>Find gravity from your numbers</h2>
+<p id="ex"><small>These are example numbers. Replace them with yours, or clear them.</small></p>
+<div class="two">
+<div>
+<div class="row">
+<div><label for="len">String length</label><input id="len" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="1">meters</option><option value="0.01">cm</option><option value="0.0254">inches</option></select></div>
+<div><label for="n">Swings</label><input id="n" type="number" inputmode="numeric" min="1" step="1"></div>
+</div>
+<div class="row">
+<div><label for="t1">Try 1 (sec)</label><input id="t1" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="t2">Try 2 (sec)</label><input id="t2" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="t3">Try 3 (sec)</label><input id="t3" type="number" inputmode="decimal" min="0" step="any"></div>
+</div>
+<div class="row pull"><div><label for="pull">Pulled back (optional)</label><input id="pull" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="pullu">Unit</label><select id="pullu"><option value="0.0254">inches</option><option value="0.01">cm</option><option value="1">meters</option></select></div></div>
+<div class="btns"><button id="watch" class="go" type="button">Start stopwatch</button><b id="clock">0.0 s</b><button id="clear" type="button">Clear numbers</button></div>
+<small>Measure from the pivot to the center of the weight. The stopwatch fills in the next empty try. One try is enough; three is better. "Pulled back" is the sideways distance from where the weight hangs at rest to where you let go.</small>
+</div>
+<div aria-live="polite">
+<p>The formula</p><p class="f">g = 39.5 × L ÷ T²</p>
+<p>With your numbers plugged in</p><p class="f" id="gplug"></p>
+<div id="gwork"><div id="gasks"></div><div class="btns"><button id="gcheck" class="go" type="button">Check my answers</button><button id="greveal" type="button">Show the answers</button></div></div>
+<div id="gout"><p class="big" id="g"></p>
+<p id="verdict"></p>
+<ol id="steps"></ol>
+<div id="wide"><h3>Your starting pull</h3><ol id="wsteps"></ol><p id="wnote"></p></div></div>
+<button id="add" class="go" type="button">Add to my table</button>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Predict before you test</h2>
+<p>Pick a length, write down the prediction, and then go measure it.</p>
+<div class="two">
+<div><div class="row">
+<div><label for="plen">String length</label><input id="plen" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="punit">Unit</label><select id="punit"><option value="1">meters</option><option value="0.01">cm</option><option value="0.0254">inches</option></select></div>
+<div><label for="pn">Swings</label><input id="pn" type="number" inputmode="numeric" min="1" step="1"></div>
+</div>
+<div class="row pull"><div><label for="ppull">Pulled back (optional)</label><input id="ppull" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="ppullu">Unit</label><select id="ppullu"><option value="0.0254">inches</option><option value="0.01">cm</option><option value="1">meters</option></select></div></div>
+<label for="world">Where</label><select id="world"><option value="9.8">Earth (9.8 m/s²)</option><option value="1.62">Moon (1.62 m/s²)</option><option value="3.71">Mars (3.71 m/s²)</option></select></div>
+<div aria-live="polite"><p>The formula</p><p class="f">T = 2π × √(L ÷ g)</p>
+<p>With your numbers plugged in</p><p class="f" id="pplug"></p>
+<div id="pwork"><div id="pasks"></div><div class="btns"><button id="pcheck" class="go" type="button">Check my answers</button><button id="preveal" type="button">Show the answers</button></div></div>
+<div id="pout"><p class="big" id="p"></p><ol id="psteps"></ol><p id="pnote"></p></div></div>
+</div>
+</section>
+
+<section>
+<h2>My results</h2>
+<p id="none">No results yet. Try several lengths and add each one. Gravity should stay close to 9.8 every time.</p>
+<table id="tbl" hidden><thead><tr><th>Length</th><th>One swing</th><th>Pull</th><th>Gravity</th><th><span aria-hidden="true"></span></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="avg"></p>
+<p><small>Gravity includes the wide-swing correction when you entered a pull.</small></p>
+</section>
+
+<section>
+<h2>The formulas</h2>
+<p><b>Time for one swing:</b> T = 2π × √(L ÷ g)<br><b>Gravity:</b> g = 39.5 × L ÷ T²</p>
+<p>L is the length in meters, T is seconds for one full swing, and 39.5 is 4 × π², rounded. These work for small swings, about 15 cm (6 inches) to the side on a 1-meter string. At 60°, a real swing takes about 7% longer than the formula says.</p>
+<p><b>Starting angle:</b> θ = sin⁻¹(pull ÷ L)<br><b>Starting height:</b> h = L × (1 − cos θ)<br><b>Top speed at the bottom:</b> v = √(2 × 9.8 × h)<br><b>Wide-swing stretch:</b> 1 + θ²/16 + 11θ⁴/3072, with θ in radians (degrees ÷ 57.3)</p>
+<p>Multiply the predicted time by the stretch, or multiply measured gravity by the stretch squared. Swings shrink as they go, so this overcorrects a little for wide swings. Time only 3 to 5 swings when you pull far back.</p>
+<p><small>The margin assumes your timing is off by up to 0.2 seconds and your length by up to half a centimeter. Your numbers stay in this browser.</small></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='string-clock-gravity';
+const ids=['mode','len','unit','n','t1','t2','t3','pull','pullu','plen','punit','pn','ppull','ppullu','world'];
+const mine=['len','unit','n','t1','t2','t3','pull','pullu'];
+const example={mode:'show',len:'1',unit:'1',n:'10',t1:'20.1',t2:'20.0',t3:'20.2',pull:'',pullu:'0.0254',plen:'25',punit:'0.01',pn:'20',ppull:'',ppullu:'0.0254',world:'9.8'};
+let rows=[],isEx=true,cur=null,started=0,t0=performance.now(),armT=2;
+const shown={g:false,p:false},ans={g:[],p:[]};
+const f=(x,d=2)=>x.toFixed(d);
+const num=i=>{const v=parseFloat($(i).value);return v>0?v:NaN};
+const state=()=>({v:Object.fromEntries(ids.map(i=>[i,$(i).value])),rows,isEx});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}};
+const list=(id,a)=>{$(id).replaceChildren(...a.map(s=>{const li=document.createElement('li');li.textContent=s;return li}))};
+const asks={g:['One swing (T): average time ÷ swings','Square it: T × T','39.5 × length in meters','Gravity: the third answer ÷ the second'],
+  p:['Length in meters ÷ gravity','Square root of that','Times 6.28 = one swing','Times the number of swings']};
+for(const k of['g','p'])$(k+'asks').innerHTML=asks[k].map((q,i)=>'<div class="ask"><label for="'+k+'a'+i+'">'+q+'</label><input id="'+k+'a'+i+'" type="number" inputmode="decimal" step="any"><b id="'+k+'r'+i+'" aria-live="polite"></b></div>').join('');
+
+function swing(L,pullId,unitId){
+  const d=num(pullId)*$(unitId).value;
+  if(!(d>0))return null;
+  if(d>=L)return{bad:true};
+  const a=Math.asin(d/L),h=L*(1-Math.cos(a));
+  return{d,a,h,deg:a*180/Math.PI,v:Math.sqrt(2*9.8*h),k:1+a*a/16+11*a**4/3072};
+}
+function view(k){
+  const ok=ans[k].length>0,hide=ok&&$('mode').value==='work'&&!shown[k];
+  $(k+'work').hidden=!ok||$('mode').value!=='work';
+  $(k+'reveal').hidden=shown[k];
+  $(k+'out').hidden=hide;
+  if(k==='g')$('add').disabled=!cur||hide;
+}
+function wipe(k){shown[k]=false;for(let i=0;i<4;i++){$(k+'a'+i).value='';$(k+'r'+i).textContent='';$(k+'r'+i).className=''}}
+function check(k){
+  let right=0;
+  ans[k].forEach((x,i)=>{
+    const el=$(k+'r'+i),v=parseFloat($(k+'a'+i).value),ok=Math.abs(v-x)<=Math.abs(x)*.02;
+    el.className=ok?'ok':'no';
+    el.textContent=ok?'Right':Number.isNaN(v)?'Not filled in yet':'Not yet. Try this step again.';
+    if(ok)right++;
+  });
+  if(right===4)shown[k]=true;
+  view(k);
+}
+function gravity(){
+  const L=num('len')*$('unit').value,n=num('n'),ts=['t1','t2','t3'].map(num).filter(x=>x>0);
+  cur=null;ans.g=[];$('ex').hidden=!isEx;$('wide').hidden=true;
+  if(!(L>0&&n>0&&ts.length)){$('gplug').textContent='';$('g').textContent='';$('verdict').textContent='Enter a length, a swing count and at least one time.';list('steps',[]);view('g');return}
+  const avg=ts.reduce((a,b)=>a+b)/ts.length,T=avg/n,g=39.5*L/(T*T),w=swing(L,'pull','pullu'),k=w&&w.k||1;
+  const best=g*k*k,m=best*Math.hypot(.005/L,2*.2/avg),off=(best-9.8)/9.8*100,r=avg/(n*k*2*Math.PI*Math.sqrt(L/9.8));
+  let v;
+  if(Math.abs(best-9.8)<=m)v='matches Earth\'s 9.8 within your margin of error.';
+  else if(Math.abs(r-.5)<.04)v='does not match, because your time is about half of what the formula predicts. Did you count over and back as two swings?';
+  else if(n>=5&&Math.abs(r-(n-1)/n)<.015)v='does not match. This looks like one swing too few. Did you say "one" instead of "zero" when you started?';
+  else v='is '+f(Math.abs(off),1)+'% '+(off>0?'above':'below')+' 9.8. Check the length to the center of the weight, the units and your swing count, then try again.';
+  $('gplug').textContent='g = 39.5 × '+f(L,3)+' ÷ ('+f(avg)+' ÷ '+n+')²';
+  $('g').textContent=f(g)+' m/s²';
+  $('verdict').textContent=(k>1?'Corrected for your starting pull: '+f(best)+', give or take about '+f(m)+'. That ':'Give or take about '+f(m)+'. That ')+v;
+  list('steps',[
+    (ts.length>1?'Average of your tries: ':'Your time: ')+f(avg)+' seconds',
+    'One swing (T): '+f(avg)+' ÷ '+n+' = '+f(T,3),
+    'Square it: '+f(T,3)+' × '+f(T,3)+' = '+f(T*T,3),
+    'Length: 39.5 × '+f(L,3)+' m = '+f(39.5*L,3),
+    'Divide: '+f(39.5*L,3)+' ÷ '+f(T*T,3)+' = '+f(g)]);
+  if(w){
+    $('wide').hidden=false;
+    if(w.bad){list('wsteps',[]);$('wnote').textContent='The pull must be shorter than the string. Check the number and its unit.'}
+    else{
+      list('wsteps',['Angle: sin⁻¹('+f(w.d,3)+' ÷ '+f(L,3)+') = '+f(w.deg,1)+'°',
+        'Starting height: '+f(L,3)+' × (1 − cos '+f(w.deg,1)+'°) = '+f(w.h*100,1)+' cm ('+f(w.h/.0254,1)+' in)',
+        'Top speed: √(2 × 9.8 × '+f(w.h,4)+') = '+f(w.v)+' m/s ('+f(w.v*2.23694,1)+' mph)',
+        'Wide-swing stretch: '+f(k,4)+' (each swing takes '+f((k-1)*100,1)+'% longer)',
+        'Corrected gravity: '+f(g)+' × '+f(k,4)+'² = '+f(best)]);
+      $('wnote').textContent=w.deg>15?'You are past 15°, where the simple formula starts to drift. Swings also shrink as they go, so time only 3 to 5.':'This is a small swing, so the correction barely matters.';
+    }
+  }
+  cur={L,T,g:best,deg:w&&!w.bad?w.deg:0};ans.g=[T,T*T,39.5*L,g];view('g');
+}
+function predict(){
+  const L=num('plen')*$('punit').value,n=num('pn'),g=+$('world').value;
+  ans.p=[];
+  if(!(L>0&&n>0)){$('pplug').textContent='';$('p').textContent='';$('pnote').textContent='';list('psteps',['Enter a length and a swing count.']);view('p');return}
+  const q=L/g,T=2*Math.PI*Math.sqrt(q),w=swing(L,'ppull','ppullu');
+  $('pplug').textContent='T = 6.28 × √('+f(L,3)+' ÷ '+g+'), then × '+n+' swings';
+  const st=['Divide: '+f(L,3)+' m ÷ '+g+' = '+f(q,4),'Square root: √'+f(q,4)+' = '+f(Math.sqrt(q),3),'Times 2π (6.28): '+f(T)+' seconds for one swing','Times '+n+' swings = '+f(T*n,1)+' seconds'];
+  let big=T*n,note='';
+  if(w&&w.bad)note='The pull must be shorter than the string. Check the number and its unit.';
+  else if(w){big*=w.k;st.push('Starting angle: '+f(w.deg,1)+'°','Times the wide-swing stretch, '+f(w.k,4)+' = '+f(big,1)+' seconds');
+    if(w.deg>15)note='You are past 15°, where the simple formula starts to drift. The large number includes the correction.'}
+  $('p').textContent=f(big,1)+' seconds';$('pnote').textContent=note;list('psteps',st);
+  ans.p=[q,Math.sqrt(q),T,T*n];view('p');
+}
+function arm(){
+  const L=num('len')*$('unit').value||1,y=22+60+200*Math.sqrt(Math.min(L,2)/2),T=2*Math.PI*Math.sqrt(L/9.8);
+  $('str').setAttribute('y2',y);$('bob').setAttribute('cy',y);
+  if(T!==armT){armT=T;t0=performance.now()}
+}
+function table(){
+  $('tbl').hidden=!rows.length;$('none').hidden=!!rows.length;
+  $('rows').replaceChildren(...rows.map((r,i)=>{
+    const tr=document.createElement('tr');
+    for(const s of[f(r.L,3)+' m',f(r.T)+' s',r.deg>0?f(r.deg,0)+'°':'–',f(r.g)]){const td=document.createElement('td');td.textContent=s;tr.append(td)}
+    const td=document.createElement('td'),b=document.createElement('button');
+    b.type='button';b.textContent='×';b.setAttribute('aria-label','Delete result '+(i+1));
+    b.onclick=()=>{rows.splice(i,1);table();save()};td.append(b);tr.append(td);return tr}));
+  $('avg').textContent=rows.length>1?'Average gravity across '+rows.length+' results: '+f(rows.reduce((a,r)=>a+r.g,0)/rows.length)+' m/s²':'';
+}
+const all=()=>{gravity();predict();arm();table()};
+ids.forEach(i=>$(i).addEventListener('input',()=>{const g=mine.includes(i);if(g)isEx=false;if(g||i==='mode')wipe('g');if(!g)wipe('p');all();save()}));
+$('clear').onclick=()=>{['len','t1','t2','t3','pull'].forEach(i=>$(i).value='');isEx=false;wipe('g');all();save();$('len').focus()};
+for(const k of['g','p']){$(k+'check').onclick=()=>check(k);$(k+'reveal').onclick=()=>{shown[k]=true;view(k)}}
+$('add').onclick=()=>{if(cur){rows.push(cur);table();save()}};
+$('watch').onclick=()=>{
+  if(!started){started=performance.now();$('watch').textContent='Stop';return}
+  const s=f((performance.now()-started)/1000,1);started=0;
+  $('watch').textContent='Start stopwatch';$('clock').textContent=s+' s';
+  if(isEx){['t1','t2','t3'].forEach(i=>$(i).value='');isEx=false}
+  const slot=['t1','t2','t3'].find(i=>!$(i).value);
+  wipe('g');
+  if(slot)$(slot).value=s;else $('clock').textContent=s+' s (all three tries are full)';
+  all();save();
+};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function frame(now){
+  const c=(now-t0)/1000/armT;
+  $('arm').setAttribute('transform','rotate('+(still.matches?-10:-10*Math.sin(2*Math.PI*c))+' 150 22)');
+  $('count').textContent=Math.max(0,Math.floor(c));
+  if(started)$('clock').textContent=f((now-started)/1000,1)+' s';
+  requestAnimationFrame(frame);
+}
+function start(d){
+  if(!d||!d.v){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  const v=d&&d.v||example;
+  ids.forEach(i=>$(i).value=v[i]??example[i]);
+  rows=d&&Array.isArray(d.rows)?d.rows.filter(r=>r&&[r.L,r.T,r.g].every(Number.isFinite)):[];
+  isEx=d&&d.v?!!d.isEx:true;
+  all();requestAnimationFrame(frame);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(state);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

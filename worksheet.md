@@ -12,15 +12,19 @@
 
 One full swing is over **and back**. Say "zero" when you start the timer.
 
-| Try | Time for 10 swings (seconds) |
-|---|---|
-| 1 | |
-| 2 | |
-| 3 | |
-| **Add all three** | |
-| **Divide by 3 = average** | |
+| Try | Pulled back | Time for 10 swings (seconds) |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| **Add all three** | | |
+| **Divide by 3 = average** | | |
 
 ## 3. Calculate gravity
+
+**The formula:** g = 39.5 × L ÷ T²
+
+**With my numbers:** g = 39.5 × ________ ÷ (________ ÷ 10)²
 
 1. Average time ÷ 10 = T = ____________
 2. T × T = ____________
@@ -31,7 +35,9 @@ One full swing is over **and back**. Say "zero" when you start the timer.
 
 Fill in the prediction **before** you measure.
 
-T = 6.28 × √(length ÷ 9.8)
+**The formula:** T = 2π × √(L ÷ g)
+
+**With my numbers:** T = 6.28 × √(________ ÷ 9.8) = ________ seconds for one swing
 
 | Length | Swings | Predicted total time | Measured total time | T = total ÷ swings | T × T | 39.5 × length | g |
 |---|---|---|---|---|---|---|---|
@@ -51,7 +57,13 @@ Use the 1-meter string.
 | Pulled back 5 cm | | | |
 | Pulled back 15 cm | | | |
 
-**Very wide swing (about 60°):** time 3 swings. Total ________ ÷ 3 = ________ seconds per swing.
+**Very wide swings:** pull sideways from where the weight hangs at rest, with the string tight. Time 5 swings.
+
+| Pulled back | Time for 5 swings | T = time ÷ 5 | g, simple formula | g, corrected (use the calculator) |
+|---|---|---|---|---|
+| 4 in | | | | |
+| 20 in | | | | |
+| 34 in | | | | |
 
 ## 6. What I found
 

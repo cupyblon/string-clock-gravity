@@ -66,7 +66,16 @@ Longer strings and more swings give better results.
 | 30° | 1.7% |
 | 60° | 7.3% |
 
-At 60° on a 1-meter string, one swing takes about 2.15 seconds instead of 2.01. Your result may be a little lower, because air shrinks the swing as it goes.
+On a 1-meter string, measuring the pull sideways:
+
+| Pulled back | Angle | Starting height | Top speed | One swing | 5 swings | g from the simple formula |
+|---|---|---|---|---|---|---|
+| 4 in | 5.8° | 0.5 cm | 0.32 m/s | 2.01 s | 10.0 s | 9.79 |
+| 7 in | 10.2° | 1.6 cm | 0.56 m/s | 2.01 s | 10.1 s | 9.76 |
+| 20 in | 30.5° | 13.9 cm | 1.65 m/s | 2.04 s | 10.2 s | 9.46 |
+| 34 in | 59.7° | 49.6 cm | 3.12 m/s | 2.15 s | 10.8 s | 8.53 |
+
+With the wide-swing correction, all four come back to about 9.8. Your wide-swing times may be a little shorter than these, because the swing shrinks as it goes.
 
 ## Discussion question 4: the Moon
 
